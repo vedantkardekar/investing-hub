@@ -1,0 +1,69 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --line:#263530; --muted:#a3b6b1; --green:#5deaac; --red:#ff978a }
+body { margin:0;background:#080e0d;color:#edf6f2;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums }
+main,header { max-width:1320px;margin:auto;padding:0 42px }
+header,.toolbar,.controls,nav,.legend,.range,footer,.row,.table-head,.item { display:flex;align-items:center;gap:18px }
+header,.toolbar,footer,.item,.range { justify-content:space-between }
+header { height:82px;color:var(--muted);border-bottom:1px solid var(--line);font-size:18px }
+header strong { color:white;font-weight:600 }
+header span { margin:0 9px;color:#486359 }
+small,.label { font-size:13px;color:var(--green);font-weight:500 }
+small:before { content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:8px }
+.toolbar { padding:32px 0 28px }
+h1,h2,h3 { margin:0;font-weight:520 }
+h1 { font-size:34px }
+h2 { font-size:25px }
+.controls { align-items:end;flex-wrap:wrap;gap:12px }
+label,footer,.table-head,.item,.legend,.metric span,details,p { font-size:14px;color:var(--muted) }
+button,select { font:inherit;cursor:pointer;color:inherit;padding:9px 14px;background:#101c19;border:1px solid #30463d;border-radius:5px }
+select { display:block;min-width:132px;margin-top:6px;color:#fff;height:41px }
+#next { background:var(--green);color:#062419;font-weight:550;height:41px;border:0 }
+button:hover,select:hover,#next:hover { filter:brightness(1.12);border-color:var(--green) }
+:focus-visible { outline:2px solid var(--green);outline-offset:3px }
+#metrics { display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:23px 26px;background:#101b18;border:1px solid var(--line);border-radius:7px }
+.metric b { display:block;font-weight:500;font-size:27px;margin-top:3px }
+.up { color:var(--green) }
+.down { color:var(--red) }
+nav { margin:24px 0 0;border-bottom:1px solid var(--line);gap:28px }
+nav button { padding:13px 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted) }
+nav button[aria-pressed=true] { border-color:var(--green);color:var(--green) }
+.layout { display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:34px;padding-top:28px }
+aside { padding-left:26px;border-left:1px solid var(--line) }
+aside h2 { margin:5px 0 14px }
+.item { padding:9px 0;border-top:1px solid var(--line) }
+.item b { color:#edf6f2;font-weight:500 }
+p { margin:12px 0 0;line-height:1.6 }
+.legend { gap:24px;flex-wrap:wrap }
+.legend span:before { content:"";display:inline-block;width:15px;height:3px;vertical-align:middle;background:var(--green);margin-right:7px }
+.legend span:nth-child(2):before { background:#95b3e9 }
+.legend span:last-child:before { background:linear-gradient(to right,var(--green) 50%,var(--red) 50%);height:7px }
+canvas { width:100%;height:335px;display:block;cursor:crosshair;touch-action:pan-y }
+.range { border-top:1px solid var(--line);padding:16px 0 0 }
+input { min-width:40px;flex:1;accent-color:var(--green);cursor:pointer }
+output { min-width:40px;text-align:right }
+.list { max-height:380px;overflow:auto }
+.table-head,.row { width:100%;padding:12px;display:grid;grid-template-columns:0.85fr 1fr 1fr 1fr 1fr;text-align:right;gap:8px }
+.table-head { background:#13211d }
+.row { background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:14px }
+.row:hover,.row.active { background:#162c24 }
+.row span:first-child,.table-head span:first-child { text-align:left }
+footer { margin:28px 0 20px;border-top:1px solid var(--line);padding-top:18px }
+summary { cursor:pointer;color:#edf6f2 }
+details { margin-bottom:32px;max-width:850px }
+@media(max-width:920px){
+  .layout { grid-template-columns:minmax(0,1fr) }
+  aside { border-left:0;padding:0 }
+  #metrics { grid-template-columns:repeat(3,1fr) }
+  .toolbar,footer { align-items:start;flex-direction:column }
+  main,header { padding:0 18px }
+}
+@media(max-width:560px){
+  #metrics { grid-template-columns:repeat(2,1fr);padding:14px }
+  .metric b { font-size:21px }
+  header { font-size:15px }
+  small,.legend,.row,.table-head { font-size:12px }
+  .legend,nav { gap:12px }
+  .table-head,.row { padding:10px 3px;gap:2px }
+  canvas { height:255px }
+  select { min-width:108px }
+}

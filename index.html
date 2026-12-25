@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Investing Hub | Replay Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="replay.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div><strong>Investing Hub</strong><span> / </span> Replay Lab</div><small>Synthetic data only</small></header>
+  <main>
+    <section class="toolbar">
+      <div><div class="label">Experiment 01</div><h1>Trend following</h1></div>
+      <div class="controls">
+        <label>Moving average<select id="period"><option value="10">10 sessions</option><option value="20" selected>20 sessions</option><option value="50">50 sessions</option></select></label>
+        <label>Cost per fill<select id="cost"><option value="0">0 bps</option><option value="5" selected>5 bps</option><option value="25">25 bps</option><option value="50">50 bps</option></select></label>
+        <button id="next">New scenario</button>
+      </div>
+    </section>
+    <section id="metrics" aria-label="Performance" aria-live="polite"></section>
+    <nav aria-label="Experiment views">
+      <button data-page="curve" aria-pressed="true">Equity curve</button>
+      <button data-page="audit" aria-pressed="false">Decision log</button>
+      <button data-page="ledger" aria-pressed="false">Trades</button>
+    </nav>
+    <div class="layout">
+      <section class="plot">
+        <div id="curve">
+          <div class="legend"><span>Strategy</span><span>Buy &amp; hold</span><span>Entry / exit</span></div>
+          <canvas id="chart" aria-label="Portfolio value by synthetic session. Use the slider to inspect exact values."></canvas>
+          <div class="range"><label for="cursor">Inspect session</label><input type="range" id="cursor" min="1" max="260" value="260"><output id="session"></output></div>
+        </div>
+        <div id="audit" hidden></div><div id="ledger" hidden></div>
+      </section>
+      <aside id="inspect"></aside>
+    </div>
+    <footer><span id="seed"></span><span>Offline example &nbsp; / &nbsp; No market data or orders</span></footer>
+    <details><summary>How this example works</summary><p>Start with $10,000. If the close is above its trailing average, enter at the next open. If below, exit at the next open. Equal prices leave exposure unchanged. Each fill incurs the selected fee; one basis point is 0.01%. Buy &amp; hold is a frictionless reference on the same path. The final open position is marked, never forced closed.</p></details>
+  </main>
+</body>
+</html>

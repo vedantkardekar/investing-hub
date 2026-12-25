@@ -1,0 +1,20 @@
+# Local credentials, broker state, data caches and exports
+.env*
+!.env.example
+*.json
+*.jsonl
+*.csv
+*.log
+*.tmp
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.zip
+*.bak
+logs/
+private/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
