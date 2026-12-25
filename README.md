@@ -2,7 +2,7 @@
 
 **Can you trace a portfolio return back to the decision that caused it?**
 
-[Try it locally](#try-it-locally) · [Follow one trade](#follow-one-trade) · [Architecture](ARCHITECTURE.md) · [Research roadmap](ROADMAP.md) · [Privacy](SECURITY.md)
+[Try it locally](#try-it-locally) · [Follow one trade](#follow-one-trade) · [Architecture](ARCHITECTURE.md) · [Research roadmap](ROADMAP.md) · [Privacy](SECURITY.md) · [MIT License](LICENSE)
 
 ![Replay Lab comparing a trend strategy with buy and hold on the same synthetic series](overview.png)
 
@@ -95,4 +95,10 @@ This example is designed to reveal implementation mistakes, not demonstrate mark
 
 The next research question is whether an independent reviewer can find flaws in a proposed improvement before it reaches a paper portfolio. See the [roadmap](ROADMAP.md) for the experiments and acceptance criteria.
 
-**Status:** Independent research by [@vedantkardekar](https://github.com/vedantkardekar). Public for inspection; no open-source license has been granted. This is educational software, not financial advice.
+## License
+
+Replay Lab is open source under the [MIT License](LICENSE). You can use, modify and redistribute the demo, including commercially, as long as you keep the copyright and permission notices in copies or substantial portions of the software.
+
+This license covers only the Replay Lab materials published in this repository. The separate Investing Hub platform and its proprietary trading strategies remain private and are not licensed here.
+
+Independent research by [@vedantkardekar](https://github.com/vedantkardekar). This is educational software, not financial advice.
